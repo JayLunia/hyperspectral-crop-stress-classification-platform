@@ -1,22 +1,42 @@
 # Hyperspectral Crop Stress Classification Platform
 
-Deep learning pipeline for hyperspectral crop stress analysis with spectral-spatial preprocessing, augmentation, benchmark-style evaluation, ablation tracking, visualization, and explainability outputs.
+## Project Overview
 
-## Comparable GitHub Projects
+I built this project as a deep learning and machine learning pipeline for hyperspectral crop stress classification. The goal was to show how spectral data from plants can be processed, modeled, evaluated, and explained in a way that is useful for agriculture, remote sensing, and research-driven AI applications.
 
-- KGPML/Hyperspectral: hyperspectral land-cover classification using neural networks.
-- hyperspectral image classification repositories built around Indian Pines, Pavia, and Salinas benchmark datasets.
+Hyperspectral data contains many wavelength bands, so the project focuses on both spectral patterns and spatial-style analysis workflows. The current version includes a runnable synthetic-data demo, but the structure is designed so real benchmark datasets such as Indian Pines, Pavia University, Salinas, or crop stress field data can be connected later.
 
-This repository is an original portfolio implementation inspired by that project category.
+## Motivation
 
-## Features
+My motivation for this project was to explore how AI can support early crop stress detection before visible damage becomes obvious. In agriculture, early stress signals can help with irrigation decisions, disease monitoring, nutrient management, and yield protection. I wanted to build a project that connects machine learning with a practical real-world problem instead of only training a generic classifier.
 
-- Spectral normalization, PCA-style band compression, and spatial patch extraction.
-- Synthetic hyperspectral cube fallback for local demos.
-- Baseline spectral MLP and spectral-spatial CNN-style feature pipeline.
-- Augmentation hooks for spectral jitter and spatial flips.
-- Evaluation report with accuracy, macro F1, confusion matrix, and ablation notes.
-- Explainability-ready saliency placeholders for band importance and stress maps.
+## What This Project Does
+
+- Generates a synthetic hyperspectral dataset for local testing.
+- Applies spectral normalization and augmentation.
+- Trains a spectral classification baseline.
+- Evaluates the model using accuracy, macro F1, and a confusion matrix.
+- Produces band-importance outputs to support explainability.
+- Saves benchmark-style reports in `reports/`.
+
+## What I Did Differently
+
+The main thing I added was a complete project workflow instead of only a model script. I designed the repository around experiment configuration, preprocessing, augmentation, evaluation, and explainability outputs. This makes the project easier to extend into ablation studies and benchmark comparisons.
+
+I also made the demo runnable without large external datasets by using a synthetic hyperspectral generator. That allows the full pipeline to be tested first, then replaced with real hyperspectral cubes later.
+
+## Most Challenging Part
+
+The most challenging part was representing hyperspectral behavior in a small runnable project. Real hyperspectral datasets are large and have many sensor-specific details. I had to design the pipeline so it still demonstrates the important machine learning steps while staying lightweight enough to run locally.
+
+## Tech Stack
+
+- Python
+- NumPy
+- Pandas
+- scikit-learn
+- PyYAML
+- Matplotlib
 
 ## Quick Start
 
@@ -27,20 +47,22 @@ pip install -r requirements.txt
 python -m src.pipeline --config configs/default.yaml
 ```
 
-Outputs are written to `reports/`.
-
-## Structure
+## Project Structure
 
 ```text
 configs/        experiment settings
-data/sample/    optional small data inputs
+data/sample/    optional sample inputs
 notebooks/      analysis notebooks
 reports/        generated metrics and visual summaries
-src/            preprocessing, modeling, evaluation pipeline
+src/            preprocessing, modeling, and evaluation pipeline
 tests/          smoke tests
 ```
 
-## Dataset Notes
+## Future Improvements
 
-For a real benchmark run, connect Indian Pines, Pavia University, Salinas, or crop stress field data in `data/`. The demo uses synthetic spectral cubes so the pipeline remains runnable.
+- Add real hyperspectral benchmark datasets.
+- Add spectral-spatial CNN or transformer models.
+- Add Grad-CAM-style stress map visualization.
+- Add ablation studies for augmentation and band selection.
+- Build a Streamlit dashboard for crop stress inspection.
 
