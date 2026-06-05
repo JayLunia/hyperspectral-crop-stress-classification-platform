@@ -1,0 +1,8 @@
+seed: 42
+n_samples: 600
+n_bands: 96
+n_classes: 4
+test_size: 0.25
+augment: true
+report_path: reports/metrics.csv
+
