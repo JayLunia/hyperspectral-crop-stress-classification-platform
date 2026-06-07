@@ -1,0 +1,5 @@
+,healthy,water_stress,nitrogen_stress,disease_stress
+healthy,637,0,1,0
+water_stress,3,111,1,0
+nitrogen_stress,3,0,101,0
+disease_stress,0,0,0,71

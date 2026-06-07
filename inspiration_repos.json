@@ -1,0 +1,23 @@
+[
+  {
+    "full_name": "Candy-CY/Hyperspectral-Image-Classification-Models",
+    "url": "https://github.com/Candy-CY/Hyperspectral-Image-Classification-Models",
+    "stars": 1062,
+    "license": null,
+    "used_for": "Surveyed model families and benchmark-style reporting patterns; no code copied."
+  },
+  {
+    "full_name": "gokriznastic/HybridSN",
+    "url": "https://github.com/gokriznastic/HybridSN",
+    "stars": 358,
+    "license": "MIT",
+    "used_for": "Inspired the spectral-spatial framing and ablation structure; implementation here remains scikit-learn based."
+  },
+  {
+    "full_name": "danfenghong/IEEE_TGRS_SpectralFormer",
+    "url": "https://github.com/danfenghong/IEEE_TGRS_SpectralFormer",
+    "stars": 326,
+    "license": null,
+    "used_for": "Inspired the focus on spectral band behavior and modern hyperspectral research workflows; no code copied."
+  }
+]

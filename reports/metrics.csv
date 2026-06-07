@@ -1,0 +1,2 @@
+model,accuracy,macro_f1,precision_macro,recall_macro,augmentation,spectral_spatial_features
+rbf_svm,0.9913793103448276,0.9881704536773637,0.9928128161379456,0.9837009598347679,True,True

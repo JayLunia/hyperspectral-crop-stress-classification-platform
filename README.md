@@ -2,32 +2,32 @@
 
 ## Project Overview
 
-I built this project as a deep learning and machine learning pipeline for hyperspectral crop stress classification. The goal was to show how spectral data from plants can be processed, modeled, evaluated, and explained in a way that is useful for agriculture, remote sensing, and research-driven AI applications.
+I rebuilt this project into a fuller hyperspectral crop stress classification platform inspired by strong public hyperspectral repositories such as [Candy-CY/Hyperspectral-Image-Classification-Models](https://github.com/Candy-CY/Hyperspectral-Image-Classification-Models), [gokriznastic/HybridSN](https://github.com/gokriznastic/HybridSN), and [danfenghong/IEEE_TGRS_SpectralFormer](https://github.com/danfenghong/IEEE_TGRS_SpectralFormer). Those repositories were used for research direction and attribution only; this implementation is original and lightweight enough to run locally.
 
-Hyperspectral data contains many wavelength bands, so the project focuses on both spectral patterns and spatial-style analysis workflows. The current version includes a runnable synthetic-data demo, but the structure is designed so real benchmark datasets such as Indian Pines, Pavia University, Salinas, or crop stress field data can be connected later.
+The project simulates a hyperspectral crop field cube with healthy, water-stressed, nitrogen-stressed, and disease-stressed crop regions. It then builds spectral and spectral-spatial features, compares multiple classifiers, runs an ablation study, exports explainability artifacts, and provides a Streamlit dashboard for analyst review.
 
 ## Motivation
 
-My motivation for this project was to explore how AI can support early crop stress detection before visible damage becomes obvious. In agriculture, early stress signals can help with irrigation decisions, disease monitoring, nutrient management, and yield protection. I wanted to build a project that connects machine learning with a practical real-world problem instead of only training a generic classifier.
+My motivation was to build a project that feels closer to real remote-sensing research work instead of a single synthetic classifier. Hyperspectral crop analysis is useful because early spectral changes can appear before visible crop damage. I wanted the project to show preprocessing, model comparison, stress mapping, band-level interpretation, and reporting in one reproducible workflow.
 
 ## What This Project Does
 
-- Generates a synthetic hyperspectral dataset for local testing.
-- Applies spectral normalization and augmentation.
-- Trains a spectral classification baseline.
-- Evaluates the model using accuracy, macro F1, and a confusion matrix.
-- Produces band-importance outputs to support explainability.
-- Saves benchmark-style reports in `reports/`.
+- Builds a synthetic hyperspectral field cube with realistic crop stress signatures across 400-1000 nm.
+- Adds vegetation and stress indices such as NDVI, PRI, and a water-stress index.
+- Adds spectral-spatial delta features so the model can use neighborhood context.
+- Compares Random Forest, ExtraTrees, RBF SVM, and MLP spectral models.
+- Runs a spectral-only vs spectral-spatial ablation study.
+- Applies spectral augmentation to improve robustness.
+- Exports confusion matrix, model comparison, band importance, spectral signatures, stress map summaries, and PCA field-map data.
+- Includes a Streamlit dashboard for model, band, and field review.
 
 ## What I Did Differently
 
-The main thing I added was a complete project workflow instead of only a model script. I designed the repository around experiment configuration, preprocessing, augmentation, evaluation, and explainability outputs. This makes the project easier to extend into ablation studies and benchmark comparisons.
-
-I also made the demo runnable without large external datasets by using a synthetic hyperspectral generator. That allows the full pipeline to be tested first, then replaced with real hyperspectral cubes later.
+The original version was a small random-forest demo. I upgraded it into an experiment platform with model comparison, ablations, spectral-spatial features, explainability reports, and dashboard-ready outputs. I also added an `inspiration_repos.json` file so the public GitHub projects that guided the design are transparent.
 
 ## Most Challenging Part
 
-The most challenging part was representing hyperspectral behavior in a small runnable project. Real hyperspectral datasets are large and have many sensor-specific details. I had to design the pipeline so it still demonstrates the important machine learning steps while staying lightweight enough to run locally.
+The hardest part was making the workflow credible without shipping a huge benchmark dataset. I solved that by generating a structured field cube with class-specific spectral behavior, then building outputs that mirror real hyperspectral workflows: spectral signatures, band importance, spatial stress summaries, and ablation metrics.
 
 ## Tech Stack
 
@@ -37,6 +37,8 @@ The most challenging part was representing hyperspectral behavior in a small run
 - scikit-learn
 - PyYAML
 - Matplotlib
+- Streamlit
+- Plotly
 
 ## Quick Start
 
@@ -47,22 +49,49 @@ pip install -r requirements.txt
 python -m src.pipeline --config configs/default.yaml
 ```
 
-## Project Structure
+Run tests:
+
+```bash
+python -m pytest -q
+```
+
+Open the dashboard:
+
+```bash
+streamlit run app/streamlit_app.py
+```
+
+## Outputs
 
 ```text
-configs/        experiment settings
-data/sample/    optional sample inputs
-notebooks/      analysis notebooks
-reports/        generated metrics and visual summaries
-src/            preprocessing, modeling, and evaluation pipeline
-tests/          smoke tests
+reports/model_summary.csv         model comparison metrics
+reports/metrics.csv               best model summary
+reports/confusion_matrix.csv      confusion matrix for the best model
+reports/band_importance.csv       top spectral and index drivers
+reports/ablation_study.csv        spectral-only vs spectral-spatial comparison
+reports/spectral_signatures.csv   class-level mean reflectance curves
+reports/stress_map_summary.csv    predicted crop stress shares
+reports/pca_field_map.csv         PCA projection for field inspection
+reports/analysis_report.md        readable experiment summary
 ```
+
+## Latest Results
+
+Generated by:
+
+```bash
+python -m src.pipeline --config configs/default.yaml
+```
+
+The exact values are stored in `reports/model_summary.csv` after each run. The default experiment compares tree, kernel, and neural baselines with augmentation and spectral-spatial features enabled.
+
+## Source and Attribution
+
+Inspiration repositories are documented in `inspiration_repos.json`. I did not copy their code; I used them to guide the model-comparison, spectral-spatial, and benchmark-reporting direction.
 
 ## Future Improvements
 
-- Add real hyperspectral benchmark datasets.
-- Add spectral-spatial CNN or transformer models.
-- Add Grad-CAM-style stress map visualization.
-- Add ablation studies for augmentation and band selection.
-- Build a Streamlit dashboard for crop stress inspection.
-
+- Connect Indian Pines, Pavia University, Salinas, or field-collected crop stress datasets.
+- Add PyTorch spectral-spatial CNN and transformer baselines.
+- Add uncertainty calibration and per-class confidence maps.
+- Add real geospatial raster export with `rasterio` or `geopandas`.
